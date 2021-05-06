@@ -1,7 +1,7 @@
 /**
- * ham-doctor-engine.js - Ham Radio Doctor Core Diagnostic Engine v2.0.0
+ * ham-doctor-engine.js - Ham Radio Doctor Core Diagnostic Engine
  * Pure JavaScript, offline-capable, zero external dependencies.
- * Author: Loren (lorenhey)
+ * Public Domain (CC0 1.0 Universal) — Loren (@lorenhey)
  */
 
 (function (root, factory) {
@@ -63,7 +63,7 @@
       message = 'Elevated SWR (> 2.0:1). Transceiver protection circuit will fold back output power.';
     } else if (swr > 1.5) {
       status = 'ACCEPTABLE';
-      message = 'Acceptable SWR. Minimal mismatch loss (< 0.18 dB).';
+      message = 'Acceptable SWR (1.5–2.0:1). Mismatch loss up to 0.51 dB.';
     }
 
     return {
@@ -307,12 +307,12 @@
 
     if (Math.abs(shiftHz) > 50e3) {
       if (shiftHz < 0) {
-        findings.append ? findings.append() : findings.push(
-          'Resonance shifted DOWN by ' + (Math.abs(shiftHz) / 1e3).toFixed(1) + ' kHz. Consistent with moisture/rain loading, increased dielectric permittivity, or physical elongation.'
+        findings.push(
+          'Resonance shifted DOWN by ' + (Math.abs(shiftHz) / 1e3).toFixed(1) + ' kHz. Compatible with moisture/rain loading, nearby dielectric changes, or physical elongation.'
         );
       } else {
         findings.push(
-          'Resonance shifted UP by ' + (shiftHz / 1e3).toFixed(1) + ' kHz. Consistent with physical shortening, ice contraction, or broken/detached capacitive loading elements.'
+          'Resonance shifted UP by ' + (shiftHz / 1e3).toFixed(1) + ' kHz. Compatible with physical shortening, mechanical shift, or detached loading elements.'
         );
       }
     }
@@ -483,7 +483,7 @@
       findings.push('Significant audio clipping detected (' + clippingPercent.toFixed(1) + '% samples flat-topped). Overdriving TX audio or soundcard input.');
     }
     if (humDetected) {
-      findings.push('Mains frequency ground loop hum detected at ' + dominantHumHz + ' Hz (' + humProminenceDb.toFixed(1) + ' dB above floor). Check audio isolation transformers and shield grounding.');
+      findings.push('Mains-frequency hum component detected at ' + dominantHumHz + ' Hz (' + humProminenceDb.toFixed(1) + ' dB above floor). Compatible with mains coupling, shield ingress, or ground-path hum.');
     }
     if (Math.abs(dcOffset) > 0.08) {
       findings.push('Substantial DC offset detected (' + (dcOffset > 0 ? '+' : '') + dcOffset.toFixed(3) + ' V). Check soundcard coupling capacitors.');
@@ -547,7 +547,7 @@
         // Broadband hash + video line harmonics (e.g. 15.625 kHz scaled or broadband hash)
         nCurr = nBase + 14.0 + 3.0 * Math.sin(f * 0.02);
       } else if (presetKey === 'clean_no_rfi') {
-        nCurr = nBase + (Math.random() - 0.5) * 1.0;
+        nCurr = nBase + Math.sin(i * 1.9) * 0.25;
       }
 
       currDb[i] = nCurr;
@@ -728,8 +728,15 @@
         evidence.push({
           level: 'DERIVED',
           category: 'RF',
-          text: 'Calculated SWR: ' + rf.swr.toFixed(2) + ':1 (Return Loss: ' + (rf.returnLossDb === Infinity ? '>40' : rf.returnLossDb.toFixed(1)) + ' dB)',
+          text: 'Calculated SWR: ' + (rf.swr === Infinity ? '∞' : rf.swr.toFixed(2)) + ':1 (Return Loss: ' + (rf.returnLossDb === Infinity ? '>40' : rf.returnLossDb.toFixed(1)) + ' dB)',
           data: { swr: rf.swr, rl: rf.returnLossDb }
+        });
+      } else if (rf.error) {
+        evidence.push({
+          level: 'OBSERVED',
+          category: 'RF',
+          text: 'Inconsistent power reading: ' + rf.error,
+          data: { valid: false }
         });
       }
     }
@@ -785,6 +792,26 @@
           category: 'TIMING',
           text: 'WSJT-X DT Distribution: Mean = ' + tim.meanDt.toFixed(2) + ' s, Std = ' + tim.stdDt.toFixed(2) + ' s (N=' + tim.count + ')',
           data: { meanDt: tim.meanDt, stdDt: tim.stdDt }
+        });
+      }
+    }
+
+    // Evaluate RFI differential evidence
+    if (sessionData.rfi && sessionData.rfi.valid) {
+      var rfiEv = sessionData.rfi;
+      if (rfiEv.combDetected) {
+        evidence.push({
+          level: 'DERIVED',
+          category: 'RFI',
+          text: 'A/B differential spectrum shows periodic comb (~' + Math.round(rfiEv.combSpacingHz) + ' Hz spacing) and +' + rfiEv.meanIncreaseDb.toFixed(1) + ' dB floor rise with device ON',
+          data: { combSpacingHz: rfiEv.combSpacingHz, meanIncreaseDb: rfiEv.meanIncreaseDb }
+        });
+      } else if (Math.abs(rfiEv.meanIncreaseDb) > 3.0) {
+        evidence.push({
+          level: 'DERIVED',
+          category: 'RFI',
+          text: 'A/B differential spectrum shows broadband floor rise of ' + (rfiEv.meanIncreaseDb >= 0 ? '+' : '') + rfiEv.meanIncreaseDb.toFixed(1) + ' dB with device ON',
+          data: { meanIncreaseDb: rfiEv.meanIncreaseDb }
         });
       }
     }
@@ -860,14 +887,14 @@
     }
     hypotheses.push(hypClock);
 
-    // 4. Ground Loop / 50-60 Hz Hum Contamination
+    // 4. Mains Hum Contamination (50/60 Hz)
     var hypHum = {
-      title: 'Mains Ground Loop Hum Contaminating Modulation',
+      title: 'Mains-Frequency Hum Component (50/60 Hz) in Audio Path',
       probability: 'LOW',
       supportedBy: [],
       contradictedBy: [],
-      unknowns: ['Physical ground bonding between PC and transceiver chassis'],
-      remedy: 'Install 1:1 600-ohm audio isolation transformers or USB optical isolator on soundcard interface.'
+      unknowns: ['Physical ground bonding and cable shielding between PC and transceiver'],
+      remedy: 'Test audio path with galvanic 1:1 isolation or battery-powered source to confirm whether hum tracks the mains path.'
     };
     if (sessionData.audio && sessionData.audio.humDetected) {
       hypHum.supportedBy.push(sessionData.audio.dominantHumHz + ' Hz mains harmonic peak detected (' + sessionData.audio.humProminenceDb.toFixed(1) + ' dB prominence)');
@@ -876,6 +903,55 @@
       hypHum.contradictedBy.push('No 50/60 Hz spectral peaks detected above floor');
     }
     hypotheses.push(hypHum);
+
+    // 5. Station Configuration Regression (vs Last Known Good)
+    if (sessionData.diff && sessionData.diff.valid) {
+      var hypConfig = {
+        title: 'Station Configuration Regression (vs Last Known Good)',
+        probability: 'LOW',
+        supportedBy: [],
+        contradictedBy: [],
+        unknowns: ['Whether OS updates or software restarts altered settings not captured in the snapshot'],
+        remedy: 'Restore the changed parameter to its Last Known Good value and re-test one change at a time.'
+      };
+      if (sessionData.diff.changesCount > 0) {
+        var hasHigh = false;
+        for (var di = 0; di < sessionData.diff.diffs.length; di++) {
+          var item = sessionData.diff.diffs[di];
+          hypConfig.supportedBy.push(item.label + ' changed: "' + item.oldValue + '" -> "' + item.newValue + '"');
+          if (item.key === 'audioTxDevice' || item.key === 'audioRxDevice' || item.key === 'antenna' || (item.key === 'clockSynced' && item.newValue === 'false')) {
+            hasHigh = true;
+          }
+        }
+        hypConfig.probability = hasHigh ? 'HIGH' : 'MEDIUM';
+      } else {
+        hypConfig.contradictedBy.push('All recorded station parameters match Last Known Good baseline');
+      }
+      hypotheses.push(hypConfig);
+    }
+
+    // 6. Local RFI Source (A/B Differential Test)
+    if (sessionData.rfi && sessionData.rfi.valid) {
+      var hypRfi = {
+        title: 'Local RFI Source Coupled into Receiver Passband',
+        probability: 'LOW',
+        supportedBy: [],
+        contradictedBy: [],
+        unknowns: ['Coupling path (conducted via AC/DC power vs radiated into antenna/feedline)'],
+        remedy: 'Repeat the A/B toggle with a common-mode choke or dummy load on the receiver input to separate radiated from conducted ingress.'
+      };
+      if (sessionData.rfi.combDetected) {
+        hypRfi.supportedBy.push('Periodic comb (~' + Math.round(sessionData.rfi.combSpacingHz) + ' Hz spacing) appears when suspect device is ON');
+        hypRfi.supportedBy.push('Mean noise floor rose by +' + sessionData.rfi.meanIncreaseDb.toFixed(1) + ' dB during ON state');
+        hypRfi.probability = 'HIGH';
+      } else if (sessionData.rfi.meanIncreaseDb > 3.0) {
+        hypRfi.supportedBy.push('Broadband noise floor rose by +' + sessionData.rfi.meanIncreaseDb.toFixed(1) + ' dB during ON state');
+        hypRfi.probability = 'HIGH';
+      } else {
+        hypRfi.contradictedBy.push('Device OFF vs ON differential shows no significant floor rise or comb lines');
+      }
+      hypotheses.push(hypRfi);
+    }
 
     // Sort hypotheses by probability
     var rankOrder = { HIGH: 3, MEDIUM: 2, LOW: 1 };
