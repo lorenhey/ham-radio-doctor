@@ -1,23 +1,25 @@
 # ham-radio-doctor
 
-🌐 **Live Interactive Workbench v2.0.0**: [https://lorenhey.github.io/ham-radio-doctor/](https://lorenhey.github.io/ham-radio-doctor/)
+Aplicación web local/estática: [https://lorenhey.github.io/ham-radio-doctor/](https://lorenhey.github.io/ham-radio-doctor/)
 
-El **Ham Radio Doctor** es una herramienta open-source de diagnóstico, troubleshooting y control de salud basada en evidencia empírica para estaciones de radioaficionado.
+**ham-radio-doctor** es una herramienta de diagnóstico, troubleshooting y control de salud basada en evidencia para estaciones de radioaficionado.
 
-La herramienta correlaciona mediciones de RF, niveles de audio, estado CAT, modos digitales (WSJT-X), y diferencias de configuración histórica para explicar por qué tu estación se comporta distinto que ayer, usando evidencia dura y sin invenciones.
+Correlaciona mediciones de RF, barridos Touchstone (`.s1p`), niveles de audio y grabaciones `.wav`, comparaciones diferenciales de RFI, distribución temporal de modos digitales (WSJT-X `DT`), error de frecuencia en `ppm` y diferencias de configuración histórica (`Last Known Good`) para investigar qué cambió y qué subsistemas son compatibles con un síntoma, sin respuestas automáticas infundadas.
 
-## Características Principales
+## Características principales
 
-*   **Evidencia antes que Opinión:** Usa la "Evidence Ladder" (Soporta/Contradice/Desconocido) antes de emitir un diagnóstico. No culpa a la propagación ni a la antena por defecto.
-*   **Station Snapshots:** Guarda estados "Last Known Good". Pregunta central: *¿Qué cambió desde la última vez que funcionó?*
-*   **RX & TX Audio Doctor:** Detecta clipping, offsets, sobremodulación de audio, distorsión por ALC y zumbidos de 50/60Hz en señales.
-*   **RF & Antenna Doctor:** Verifica inconsistencias en SWR y potencia (Forward/Reflected). Importa Touchstone (`.s1p`) para analizar corrimientos de resonancia sobre la línea base.
-*   **RFI A/B Lab:** Analiza el espectro y compara "Dispositivo apagado vs Dispositivo encendido" aislando interferencias sin requerir ML.
-*   **Read-Only por defecto:** Nunca transmite (PTT automático) ni cambia configuración sin aviso.
+* **Evidencia antes que opinión (Evidence Ladder):** separa observaciones (`OBSERVED`), valores derivados (`DERIVED`), evidencia que apoya o contradice cada hipótesis e incógnitas pendientes antes de sugerir la próxima comprobación discriminante.
+* **Station Snapshots y Diff (`Last Known Good`):** compara la configuración actual contra el último estado verificado para responder qué cambió desde que la estación funcionaba.
+* **Audio Doctor (RX / TX):** calcula nivel pico, RMS, factor de cresta, porcentaje de clipping, offset DC y espectro DFT para detectar componentes de hum de 50/60 Hz; la web admite archivos `.wav` locales además de señales de referencia.
+* **RF y Antena:** calcula SWR, $|\Gamma|$, Return Loss, Mismatch Loss y potencia neta validando lecturas inconsistentes ($P_r > P_f$ o $P_f \le 0$). Analiza archivos Touchstone `.s1p` (resonancia, impedancia $Z$, ancho de banda $\text{SWR} \le 2:1$ y corrimiento frente a baseline).
+* **RFI A/B Lab:** compara capturas con dispositivo sospechoso apagado vs. encendido para cuantificar elevación de piso de ruido y detectar peines armónicos periódicos.
+* **Digital Timing & PPM:** analiza distribuciones `DT` de WSJT-X (casos de referencia o muestras propias) y calcula error de oscilador en `ppm` frente a una frecuencia patrón.
+* **Sólo lectura por defecto:** nunca dispara PTT ni transmite automáticamente.
+* **Interfaz web sin dependencias externas:** HTML, CSS y JavaScript puros 100 % del lado del cliente, sin telemetría, con selector de tema `System / Dark / Light` (por defecto sigue al sistema) y exportación de reportes en Markdown y JSON.
 
-## Instalación
+## Instalación (paquete Python, CLI y GUI)
 
-Es un paquete Python moderno. Se recomienda usar `uv`:
+Requiere Python 3.12+. Se recomienda `uv`:
 
 ```bash
 git clone https://github.com/lorenhey/ham-radio-doctor.git
@@ -25,33 +27,48 @@ cd ham-radio-doctor
 uv sync
 ```
 
-## Uso Rápido (CLI)
+## Uso rápido (CLI)
 
 ```bash
-# Correr diagnóstico sobre un archivo de audio (detecta clipping, hum)
-uv run hrd audio tests/data/overdrive.wav
+# Analizar un archivo de audio WAV (clipping, offset DC, hum 50/60 Hz)
+uv run hrd audio ruta/al/audio.wav
 
-# Analizar un barrido Touchstone de antena
+# Analizar un barrido Touchstone (.s1p) de antena
 uv run hrd swr mi_antena_7mhz.s1p
 
-# Correr la demo sintética para ver el motor de reglas en acción
+# Comparar snapshots de configuración (demo)
+uv run hrd diff
+
+# Ejecutar caso sintético de diagnóstico (FT8 audio overdrive)
 uv run hrd demo
 ```
 
-## Interfaz Gráfica (GUI)
-
-El proyecto incluye una UI sobria orientada a herramientas de laboratorio:
+## Interfaz gráfica de escritorio (GUI)
 
 ```bash
 uv run hrd-gui
 ```
 
+## Tests
+
+```bash
+# Suite Python
+uv run pytest -v
+
+# Suite del motor JavaScript (web)
+node tests/test_engine.js
+```
+
 ## Arquitectura
 
-El núcleo procesa la evidencia en `ham_radio_doctor.core.session.DiagnosticSession` sin interfaz. Las interfaces CLI (`typer`) y GUI (`PySide6`) sólo interactúan con este motor determinista.
+El núcleo Python procesa la evidencia en `ham_radio_doctor.core.session.DiagnosticSession`, desacoplado de las interfaces CLI (`typer`) y GUI (`PySide6`). La interfaz web ejecuta su motor determinista en `js/ham-doctor-engine.js` completamente en el navegador.
 
-## Safety & Licencia
+## Seguridad RF
 
-Este software no proporciona consejo médico ni opera equipos por sí solo. Advertencia: Los transmisores de radioaficionado utilizan voltajes peligrosos. Nunca abras hardware energizado basándote en los hallazgos.
+Esta herramienta opera en modo sólo lectura y no acciona transmisores ni sintonizadores. Los transmisores, amplificadores lineales, fuentes de alimentación y líneas de transmisión RF pueden presentar tensiones y corrientes peligrosas; nunca abras equipos energizados.
 
-Distribuido bajo licencia MIT.
+## Licencia y dominio público
+
+Todo el contenido original de este repositorio (código fuente propio en Python y JavaScript, tests, documentación y aplicación web estática) está dedicado al dominio público bajo **Public Domain — CC0 1.0 Universal (`CC0-1.0`)**. Consultá [LICENSE](LICENSE) y el resumen en [https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/).
+
+El repositorio no incluye librerías, fuentes ni íconos de terceros embebidos. Las dependencias externas que se instalan por separado mediante `uv` / `pip` (`numpy`, `scipy`, `scikit-rf`, `pydantic`, `soundfile`, `PySide6`, `typer`, `rich`, `pytest`) conservan sus respectivas licencias originales.

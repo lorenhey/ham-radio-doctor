@@ -1,10 +1,17 @@
 [project]
 name = "ham-radio-doctor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Evidence-based troubleshooting and health diagnostics for amateur radio stations."
 readme = "README.md"
+license = { file = "LICENSE" }
 authors = [
     { name = "Loren", email = "lorenzo.perez@ing.unlp.edu.ar" }
+]
+classifiers = [
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Ham Radio",
 ]
 requires-python = ">=3.12"
 dependencies = [
