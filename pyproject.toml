@@ -1,7 +1,7 @@
 [project]
 name = "ham-radio-doctor"
 version = "0.1.0"
-description = "Evidence-based troubleshooting and health diagnostics for amateur radio stations."
+description = "Amateur radio station diagnostic tools (RF/SWR, Touchstone S1P, WAV audio, RFI A/B, WSJT-X timing, ADIF, Hamlib)."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [
