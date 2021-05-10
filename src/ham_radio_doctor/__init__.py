@@ -1,2 +1,5 @@
+"""Herramientas de diagnóstico para estaciones de radioaficionado. / Amateur radio station diagnostic tools."""
+
+
 def main() -> None:
-    print("Hello from ham-radio-doctor!")
+    print("ham-radio-doctor — Diagnóstico de estaciones de radioaficionado / Amateur radio station diagnostics")

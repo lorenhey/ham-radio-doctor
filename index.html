@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ham-radio-doctor — Station Diagnostics &amp; Troubleshooting</title>
-  <meta name="description" content="Evidence-based troubleshooting for amateur radio stations: RF/SWR, Touchstone S1P sweeps, audio clipping and 50/60 Hz hum, RFI A/B differential spectrum, WSJT-X timing, PPM calibration, and configuration diff.">
+  <title>ham-radio-doctor — Diagnóstico de Estaciones de Radioaficionado / Station Diagnostics</title>
+  <meta name="description" content="Diagnóstico basado en evidencia para estaciones de radioaficionado: RF/SWR, barridos Touchstone S1P, clipping y hum de 50/60 Hz en audio, espectro diferencial RFI A/B, timing WSJT-X, calibración PPM y diff de configuración. / Evidence-based troubleshooting for amateur radio stations: RF/SWR, Touchstone S1P sweeps, audio clipping and 50/60 Hz hum, RFI A/B differential spectrum, WSJT-X timing, PPM calibration, and configuration diff.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%23000%22/><polyline points=%226,38 18,38 24,18 32,48 40,26 46,38 58,38%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22miter%22/></svg>">
   <script>
     (function () {
@@ -17,8 +17,11 @@
           document.documentElement.removeAttribute('data-theme');
           document.documentElement.setAttribute('data-theme-mode', 'system');
         }
+        var savedLang = localStorage.getItem('hrd-lang');
+        document.documentElement.setAttribute('lang', savedLang === 'en' ? 'en' : 'es');
       } catch (e) {
         document.documentElement.setAttribute('data-theme-mode', 'system');
+        document.documentElement.setAttribute('lang', 'es');
       }
     })();
   </script>
@@ -30,14 +33,19 @@
     <div class="masthead-inner">
       <div class="masthead-title">
         <h1>ham-radio-doctor</h1>
-        <p class="masthead-desc">Evidence-based station troubleshooting — RF, audio, RFI, digital timing &amp; configuration diff</p>
+        <p class="masthead-desc" data-i18n="masthead_desc">Diagnóstico basado en evidencia para estaciones — RF, audio, RFI, timing digital y diff de configuración</p>
       </div>
       <div class="masthead-controls">
-        <div class="theme-control" role="radiogroup" aria-label="Color theme">
-          <span class="theme-label">Theme:</span>
-          <button type="button" class="theme-btn" data-theme-choice="system" role="radio" aria-checked="true">System</button>
-          <button type="button" class="theme-btn" data-theme-choice="dark" role="radio" aria-checked="false">Dark</button>
-          <button type="button" class="theme-btn" data-theme-choice="light" role="radio" aria-checked="false">Light</button>
+        <div class="theme-control" role="radiogroup" aria-label="Idioma / Language" data-i18n-aria="lang_group_aria">
+          <span class="theme-label" data-i18n="lang_label">Idioma:</span>
+          <button type="button" class="theme-btn is-active" data-lang-choice="es" role="radio" aria-checked="true">ES</button>
+          <button type="button" class="theme-btn" data-lang-choice="en" role="radio" aria-checked="false">EN</button>
+        </div>
+        <div class="theme-control" role="radiogroup" aria-label="Tema de color" data-i18n-aria="theme_group_aria">
+          <span class="theme-label" data-i18n="theme_label">Tema:</span>
+          <button type="button" class="theme-btn" data-theme-choice="system" role="radio" aria-checked="true" data-i18n="theme_system">Sistema</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" role="radio" aria-checked="false" data-i18n="theme_dark">Oscuro</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" role="radio" aria-checked="false" data-i18n="theme_light">Claro</button>
         </div>
         <a class="repo-link" href="https://github.com/lorenhey/ham-radio-doctor" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -45,45 +53,45 @@
   </header>
 
   <div class="page-shell">
-    <aside class="sidebar" aria-label="Diagnostic sections and session summary">
-      <nav class="side-nav" aria-label="Diagnostic modules">
-        <div class="side-heading">Modules</div>
+    <aside class="sidebar" aria-label="Secciones de diagnóstico y resumen de sesión" data-i18n-aria="sidebar_aria">
+      <nav class="side-nav" aria-label="Módulos de diagnóstico" data-i18n-aria="nav_aria">
+        <div class="side-heading" data-i18n="modules_heading">Módulos</div>
         <ul class="nav-list">
-          <li><button type="button" class="nav-tab active" data-tab="overview">1. Evidence &amp; Summary</button></li>
-          <li><button type="button" class="nav-tab" data-tab="rf">2. RF, SWR &amp; S1P</button></li>
-          <li><button type="button" class="nav-tab" data-tab="audio">3. Audio &amp; Clipping</button></li>
-          <li><button type="button" class="nav-tab" data-tab="rfi">4. RFI A/B Lab</button></li>
-          <li><button type="button" class="nav-tab" data-tab="digital">5. Timing &amp; PPM</button></li>
-          <li><button type="button" class="nav-tab" data-tab="diff">6. Station Diff</button></li>
-          <li><button type="button" class="nav-tab" data-tab="report">7. Report Export</button></li>
+          <li><button type="button" class="nav-tab active" data-tab="overview" data-i18n="nav_overview">1. Evidencia y Resumen</button></li>
+          <li><button type="button" class="nav-tab" data-tab="rf" data-i18n="nav_rf">2. RF, SWR y S1P</button></li>
+          <li><button type="button" class="nav-tab" data-tab="audio" data-i18n="nav_audio">3. Audio y Clipping</button></li>
+          <li><button type="button" class="nav-tab" data-tab="rfi" data-i18n="nav_rfi">4. Laboratorio RFI A/B</button></li>
+          <li><button type="button" class="nav-tab" data-tab="digital" data-i18n="nav_digital">5. Timing y PPM</button></li>
+          <li><button type="button" class="nav-tab" data-tab="diff" data-i18n="nav_diff">6. Diff de Estación</button></li>
+          <li><button type="button" class="nav-tab" data-tab="report" data-i18n="nav_report">7. Exportar Reporte</button></li>
         </ul>
       </nav>
 
       <fieldset class="side-box">
-        <legend>Session Case</legend>
-        <label class="field-label" for="select-session-case">Load reference case</label>
+        <legend data-i18n="session_case_legend">Caso de Sesión</legend>
+        <label class="field-label" for="select-session-case" data-i18n="session_case_label">Cargar caso de referencia</label>
         <select id="select-session-case">
-          <option value="baseline">Baseline (all nominal)</option>
-          <option value="ft8_overdrive">FT8 TX audio overdrive</option>
-          <option value="audio_swap">Windows changed TX audio device</option>
-          <option value="clock_drift">PC clock drift (+1.8 s)</option>
-          <option value="antenna_shift">Rain-detuned 40m dipole</option>
-          <option value="rfi_smps">SMPS periodic comb RFI</option>
-          <option value="custom" disabled hidden>Custom / modified inputs</option>
+          <option value="baseline" data-i18n="case_baseline">Baseline (todo nominal)</option>
+          <option value="ft8_overdrive" data-i18n="case_ft8_overdrive">Saturación de audio TX FT8</option>
+          <option value="audio_swap" data-i18n="case_audio_swap">Windows cambió el dispositivo de audio TX</option>
+          <option value="clock_drift" data-i18n="case_clock_drift">Deriva de reloj de PC (+1.8 s)</option>
+          <option value="antenna_shift" data-i18n="case_antenna_shift">Dipolo 40 m desintonizado por lluvia</option>
+          <option value="rfi_smps" data-i18n="case_rfi_smps">RFI de peine periódico (fuente SMPS)</option>
+          <option value="custom" disabled hidden data-i18n="case_custom">Entradas personalizadas / modificadas</option>
         </select>
-        <p class="field-hint">Sets matching inputs across modules or lets you enter your own measurements below.</p>
+        <p class="field-hint" data-i18n="session_case_hint">Carga entradas coherentes en todos los módulos o permite ingresar mediciones propias debajo.</p>
       </fieldset>
 
       <div class="side-box">
-        <div class="side-heading">Subsystem Status</div>
-        <table class="status-table" aria-label="Subsystem diagnostic summary">
+        <div class="side-heading" data-i18n="subsystem_heading">Estado por Subsistema</div>
+        <table class="status-table" aria-label="Resumen de diagnóstico por subsistema" data-i18n-aria="subsystem_table_aria">
           <tbody>
-            <tr><td>Audio</td><td class="mono status-cell" id="sum-audio">PASS</td></tr>
-            <tr><td>RF</td><td class="mono status-cell" id="sum-rf">PASS</td></tr>
-            <tr><td>Antenna</td><td class="mono status-cell" id="sum-antenna">PASS</td></tr>
-            <tr><td>RFI A/B</td><td class="mono status-cell" id="sum-rfi">PASS</td></tr>
-            <tr><td>Timing</td><td class="mono status-cell" id="sum-timing">PASS</td></tr>
-            <tr><td>Config</td><td class="mono status-cell" id="sum-config">PASS</td></tr>
+            <tr><td data-i18n="sub_audio">Audio</td><td class="mono status-cell" id="sum-audio">OK</td></tr>
+            <tr><td data-i18n="sub_rf">RF</td><td class="mono status-cell" id="sum-rf">OK</td></tr>
+            <tr><td data-i18n="sub_antenna">Antena</td><td class="mono status-cell" id="sum-antenna">OK</td></tr>
+            <tr><td data-i18n="sub_rfi">RFI A/B</td><td class="mono status-cell" id="sum-rfi">OK</td></tr>
+            <tr><td data-i18n="sub_timing">Timing</td><td class="mono status-cell" id="sum-timing">OK</td></tr>
+            <tr><td data-i18n="sub_config">Config</td><td class="mono status-cell" id="sum-config">OK</td></tr>
           </tbody>
         </table>
       </div>
@@ -91,40 +99,40 @@
 
     <main class="workspace">
 
-      <section class="signal-chain" aria-label="Station signal chain">
+      <section class="signal-chain" aria-label="Cadena de señal de la estación" data-i18n-aria="chain_aria">
         <div class="chain-header">
-          <span class="chain-label">Station Signal Chain</span>
-          <span class="chain-note">Select a block to inspect its measurements</span>
+          <span class="chain-label" data-i18n="chain_label">Cadena de Señal de la Estación</span>
+          <span class="chain-note" data-i18n="chain_note">Seleccioná un bloque para inspeccionar sus mediciones</span>
         </div>
         <div class="chain-flow">
           <button type="button" class="chain-node" id="chain-pc" data-jump="digital">
-            <span class="node-name">PC / Clock</span>
+            <span class="node-name" data-i18n="chain_pc">PC / Reloj</span>
             <span class="node-state mono">NTP OK</span>
           </button>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <button type="button" class="chain-node" id="chain-audio" data-jump="audio">
-            <span class="node-name">Audio I/O</span>
-            <span class="node-state mono">Linear</span>
+            <span class="node-name" data-i18n="chain_audio">Audio E/S</span>
+            <span class="node-state mono">Lineal</span>
           </button>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <button type="button" class="chain-node" id="chain-rig" data-jump="rf">
-            <span class="node-name">Transceiver</span>
+            <span class="node-name" data-i18n="chain_rig">Transceptor</span>
             <span class="node-state mono">Normal</span>
           </button>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <button type="button" class="chain-node" id="chain-tuner" data-jump="rf">
-            <span class="node-name">Tuner / Bridge</span>
-            <span class="node-state mono">50 &Omega; ref</span>
+            <span class="node-name" data-i18n="chain_tuner">Sintonizador / Puente</span>
+            <span class="node-state mono">Ref. 50 &Omega;</span>
           </button>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <button type="button" class="chain-node" id="chain-feedline" data-jump="diff">
-            <span class="node-name">Feedline</span>
-            <span class="node-state mono">Not measured</span>
+            <span class="node-name" data-i18n="chain_feedline">Línea de bajada</span>
+            <span class="node-state mono" data-i18n="chain_not_measured">Sin medir</span>
           </button>
           <span class="chain-sep" aria-hidden="true">-&gt;</span>
           <button type="button" class="chain-node" id="chain-ant" data-jump="rf">
-            <span class="node-name">Antenna</span>
-            <span class="node-state mono">Matched</span>
+            <span class="node-name" data-i18n="chain_ant">Antena</span>
+            <span class="node-state mono">Adaptada</span>
           </button>
         </div>
       </section>
@@ -132,28 +140,28 @@
       <!-- 1. Overview: Evidence Ladder & Evidence Pool -->
       <section class="tab-pane active" id="pane-overview">
         <div class="section-head">
-          <h2>1. Evidence Ladder &amp; Session Summary</h2>
+          <h2 data-i18n="h2_overview">1. Escalera de Evidencia y Resumen de Sesión</h2>
           <p class="section-lead" id="overview-summary-line">
-            Evaluating observed inputs and derived calculations. Hypotheses list supporting evidence, contradicting evidence, and unresolved unknowns separately.
+            Evaluando entradas observadas y cálculos derivados. Cada hipótesis separa evidencia a favor, evidencia en contra e incógnitas sin resolver.
           </p>
         </div>
 
         <div class="block">
-          <h3>Evaluated Hypotheses</h3>
+          <h3 data-i18n="h3_hypotheses">Hipótesis Evaluadas</h3>
           <div id="hypotheses-container" class="hypothesis-list">
             <!-- Rendered by app.js -->
           </div>
         </div>
 
         <div class="block">
-          <h3>Active Evidence Pool (<span id="evidence-count">0</span>)</h3>
+          <h3><span data-i18n="h3_evidence_pool">Evidencia Activa</span> (<span id="evidence-count">0</span>)</h3>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width: 105px;">Level</th>
-                  <th style="width: 95px;">Domain</th>
-                  <th>Observation / Derivation</th>
+                  <th style="width: 105px;" data-i18n="th_level">Nivel</th>
+                  <th style="width: 95px;" data-i18n="th_domain">Dominio</th>
+                  <th data-i18n="th_observation">Observación / Derivación</th>
                 </tr>
               </thead>
               <tbody id="evidence-pool-body">
@@ -167,329 +175,329 @@
       <!-- 2. RF, SWR & Touchstone S1P -->
       <section class="tab-pane" id="pane-rf">
         <div class="section-head">
-          <h2>2. RF Power, SWR &amp; Touchstone (.s1p)</h2>
-          <p class="section-lead">
-            Directional coupler calculations assume a 50 &Omega; reference impedance and valid power readings (P<sub>f</sub> &gt; 0 and P<sub>r</sub> &le; P<sub>f</sub>).
+          <h2 data-i18n="h2_rf">2. Potencia RF, SWR y Touchstone (.s1p)</h2>
+          <p class="section-lead" data-i18n-html="lead_rf">
+            Los cálculos del acoplador direccional asumen una impedancia de referencia de 50 &Omega; y lecturas válidas de potencia (P<sub>f</sub> &gt; 0 y P<sub>r</sub> &le; P<sub>f</sub>).
           </p>
         </div>
 
         <fieldset class="panel">
-          <legend>Directional Coupler &amp; SWR Calculator</legend>
+          <legend data-i18n="legend_coupler">Acoplador Direccional y Calculadora SWR</legend>
 
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="input-pf">Forward Power P<sub>f</sub> (W)</label>
+              <label class="field-label" for="input-pf" data-i18n-html="label_pf">Potencia Directa P<sub>f</sub> (W)</label>
               <div class="input-pair">
-                <input type="range" id="range-pf" min="1" max="1500" value="100" step="1" aria-label="Forward power slider">
+                <input type="range" id="range-pf" min="1" max="1500" value="100" step="1" aria-label="Control deslizante de potencia directa" data-i18n-aria="aria_pf_slider">
                 <input type="number" id="input-pf" min="0" max="2000" step="0.1" value="100">
               </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="input-pr">Reflected Power P<sub>r</sub> (W)</label>
+              <label class="field-label" for="input-pr" data-i18n-html="label_pr">Potencia Reflejada P<sub>r</sub> (W)</label>
               <div class="input-pair">
-                <input type="range" id="range-pr" min="0" max="300" value="1.8" step="0.1" aria-label="Reflected power slider">
+                <input type="range" id="range-pr" min="0" max="300" value="1.8" step="0.1" aria-label="Control deslizante de potencia reflejada" data-i18n-aria="aria_pr_slider">
                 <input type="number" id="input-pr" min="0" max="2000" step="0.1" value="1.8">
               </div>
             </div>
           </div>
 
           <div class="btn-row">
-            <span class="btn-row-label">Test points:</span>
-            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="0">1.0:1 Match</button>
+            <span class="btn-row-label" data-i18n="rf_test_points">Puntos de prueba:</span>
+            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="0" data-i18n="rf_preset_1">1.0:1 Adaptada</button>
             <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="4.0">1.5:1</button>
             <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="11.1">2.0:1</button>
-            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="25.0">3.0:1 (Foldback)</button>
-            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="95.0">Open / Short</button>
-            <button type="button" class="btn btn-rf-preset" data-pf="50" data-pr="60">Invalid (P<sub>r</sub> &gt; P<sub>f</sub>)</button>
+            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="25.0" data-i18n="rf_preset_3">3.0:1 (Foldback)</button>
+            <button type="button" class="btn btn-rf-preset" data-pf="100" data-pr="95.0" data-i18n="rf_preset_open">Abierto / Corto</button>
+            <button type="button" class="btn btn-rf-preset" data-pf="50" data-pr="60" data-i18n-html="rf_preset_invalid">Inválido (P<sub>r</sub> &gt; P<sub>f</sub>)</button>
           </div>
 
           <div class="table-wrap">
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Quantity</th>
-                  <th>Value</th>
-                  <th>Units</th>
-                  <th>Note</th>
+                  <th data-i18n="th_quantity">Magnitud</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
+                  <th data-i18n="th_note">Nota</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Standing Wave Ratio (SWR)</td>
+                  <td data-i18n="metric_swr">Relación de Onda Estacionaria (SWR)</td>
                   <td class="mono num" id="val-swr">1.31</td>
                   <td class="mono">:1</td>
-                  <td id="rf-status-badge" class="mono">EXCELLENT</td>
+                  <td id="rf-status-badge" class="mono">EXCELENTE</td>
                 </tr>
                 <tr>
-                  <td>Reflection Coefficient |&Gamma;|</td>
+                  <td data-i18n-html="metric_gamma">Coeficiente de Reflexión |&Gamma;|</td>
                   <td class="mono num" id="val-gamma">0.134</td>
                   <td class="mono">—</td>
                   <td>&radic;(P<sub>r</sub> / P<sub>f</sub>)</td>
                 </tr>
                 <tr>
-                  <td>Return Loss (RL)</td>
+                  <td data-i18n="metric_rl">Pérdida de Retorno (RL)</td>
                   <td class="mono num" id="val-rl">17.4</td>
                   <td class="mono">dB</td>
                   <td>&minus;10 log<sub>10</sub>(P<sub>r</sub> / P<sub>f</sub>)</td>
                 </tr>
                 <tr>
-                  <td>Mismatch Loss (L<sub>m</sub>)</td>
+                  <td data-i18n-html="metric_ml">Pérdida por Desadaptación (L<sub>m</sub>)</td>
                   <td class="mono num" id="val-ml">0.08</td>
                   <td class="mono">dB</td>
                   <td>&minus;10 log<sub>10</sub>(1 &minus; |&Gamma;|&sup2;)</td>
                 </tr>
                 <tr>
-                  <td>Net Forward Power (P<sub>f</sub> &minus; P<sub>r</sub>)</td>
+                  <td data-i18n-html="metric_pnet">Potencia Directa Neta (P<sub>f</sub> &minus; P<sub>r</sub>)</td>
                   <td class="mono num" id="val-pnet">98.2</td>
                   <td class="mono">W</td>
-                  <td>Delivered into feedline (uncalibrated meter caveat)</td>
+                  <td data-i18n="metric_pnet_note">Entregada a la línea (salvedad de calibración del medidor)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="result-note" id="rf-status-msg">Normal operation. Negligible reflected power.</p>
+          <p class="result-note" id="rf-status-msg">Operación normal. Potencia reflejada despreciable.</p>
         </fieldset>
 
         <fieldset class="panel">
-          <legend>Antenna Touchstone Sweep (.s1p)</legend>
+          <legend data-i18n="legend_s1p">Barrido Touchstone de Antena (.s1p)</legend>
 
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="select-antenna-preset">Reference sweep scenario</label>
+              <label class="field-label" for="select-antenna-preset" data-i18n="label_ant_preset">Escenario de barrido de referencia</label>
               <select id="select-antenna-preset">
-                <option value="dipole_40m">40m Dipole (Baseline @ 7.100 MHz)</option>
-                <option value="rain_detuned_40m">40m Dipole (Rain / moisture detuned: &minus;85 kHz)</option>
-                <option value="broken_radial">40m Vertical (Elevated ground loss / missing radials)</option>
-                <option value="yagi_20m">20m 3-Element Yagi (@ 14.175 MHz)</option>
-                <option value="bad_connector_open">Coaxial Open / Detached Center Pin</option>
+                <option value="dipole_40m" data-i18n="ant_dipole_40m">Dipolo 40 m (Baseline @ 7.100 MHz)</option>
+                <option value="rain_detuned_40m" data-i18n-html="ant_rain_40m">Dipolo 40 m (Desintonizado por lluvia / humedad: &minus;85 kHz)</option>
+                <option value="broken_radial" data-i18n="ant_broken_radial">Vertical 40 m (Pérdida de tierra elevada / radiales faltantes)</option>
+                <option value="yagi_20m" data-i18n="ant_yagi_20m">Yagi 20 m de 3 elementos (@ 14.175 MHz)</option>
+                <option value="bad_connector_open" data-i18n="ant_open">Coaxil abierto / pin central desconectado</option>
               </select>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="file-s1p">Or load local Touchstone file (.s1p)</label>
+              <label class="field-label" for="file-s1p" data-i18n="label_file_s1p">O cargá un archivo Touchstone local (.s1p)</label>
               <div class="file-row">
                 <input type="file" id="file-s1p" accept=".s1p,.txt">
-                <button type="button" class="btn" id="btn-clear-s1p" hidden>Use preset</button>
+                <button type="button" class="btn" id="btn-clear-s1p" hidden data-i18n="btn_use_preset">Usar preset</button>
               </div>
-              <span class="field-hint" id="s1p-source-note">Source: built-in synthetic sweep</span>
+              <span class="field-hint" id="s1p-source-note">Fuente: barrido sintético integrado</span>
             </div>
           </div>
 
           <div class="plot-frame">
-            <canvas id="canvas-swr" aria-label="SWR vs frequency sweep plot"></canvas>
+            <canvas id="canvas-swr" aria-label="Gráfico de SWR vs frecuencia" data-i18n-aria="aria_canvas_swr"></canvas>
           </div>
 
           <div class="table-wrap">
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Parameter</th>
-                  <th>Value</th>
-                  <th>Units</th>
+                  <th data-i18n="th_parameter">Parámetro</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Resonance Frequency (min SWR)</td><td class="mono num" id="val-ant-fres">7.100</td><td class="mono">MHz</td></tr>
-                <tr><td>Minimum SWR</td><td class="mono num" id="val-ant-swrmin">1.14</td><td class="mono">:1</td></tr>
-                <tr><td>Complex Impedance Z at Resonance</td><td class="mono num" id="val-ant-zres">57+0j</td><td class="mono">&Omega;</td></tr>
-                <tr><td>2:1 SWR Bandwidth</td><td class="mono num" id="val-ant-bw">210</td><td class="mono">kHz</td></tr>
+                <tr><td data-i18n="metric_fres">Frecuencia de Resonancia (SWR mín.)</td><td class="mono num" id="val-ant-fres">7.100</td><td class="mono">MHz</td></tr>
+                <tr><td data-i18n="metric_swrmin">SWR Mínimo</td><td class="mono num" id="val-ant-swrmin">1.14</td><td class="mono">:1</td></tr>
+                <tr><td data-i18n="metric_zres">Impedancia Compleja Z en Resonancia</td><td class="mono num" id="val-ant-zres">57+0j</td><td class="mono">&Omega;</td></tr>
+                <tr><td data-i18n="metric_bw">Ancho de Banda SWR 2:1</td><td class="mono num" id="val-ant-bw">210</td><td class="mono">kHz</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="result-note" id="ant-comparison-msg">Sweep matches baseline. No resonance or SWR shift detected.</p>
+          <p class="result-note" id="ant-comparison-msg">El barrido coincide con el baseline de referencia. No se detectó corrimiento significativo de resonancia ni SWR mínimo.</p>
         </fieldset>
       </section>
 
       <!-- 3. Audio & Clipping -->
       <section class="tab-pane" id="pane-audio">
         <div class="section-head">
-          <h2>3. Audio Levels, Clipping &amp; 50/60 Hz Hum</h2>
-          <p class="section-lead">
-            Evaluates time-domain peak/RMS, flat-top clipping (&ge; 0.985 FS), DC offset, and Hann-windowed DFT spectrum up to 3000 Hz.
+          <h2 data-i18n="h2_audio">3. Niveles de Audio, Clipping y Hum de 50/60 Hz</h2>
+          <p class="section-lead" data-i18n-html="lead_audio">
+            Evalúa pico/RMS en el dominio del tiempo, recorte plano (&ge; 0.985 FS), offset DC y espectro DFT con ventana Hann hasta 3000 Hz.
           </p>
         </div>
 
         <fieldset class="panel">
-          <legend>Audio Source</legend>
+          <legend data-i18n="legend_audio_source">Fuente de Audio</legend>
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="select-audio-preset">Reference test signal</label>
+              <label class="field-label" for="select-audio-preset" data-i18n="label_audio_preset">Señal de prueba de referencia</label>
               <select id="select-audio-preset">
-                <option value="clean">Clean two-tone (700 Hz + 1900 Hz, &minus;3 dBFS)</option>
-                <option value="overdrive">TX audio overdrive (flat-topped clipping)</option>
-                <option value="hum_50hz">50 Hz mains hum &amp; harmonics (100 / 150 Hz)</option>
-                <option value="hum_60hz">60 Hz mains hum &amp; harmonics (120 / 180 Hz)</option>
-                <option value="dc_offset">DC offset (+0.22 FS bias)</option>
+                <option value="clean" data-i18n-html="aud_clean">Doble tono limpio (700 Hz + 1900 Hz, &minus;3 dBFS)</option>
+                <option value="overdrive" data-i18n="aud_overdrive">Saturación de audio TX (recorte plano / clipping)</option>
+                <option value="hum_50hz" data-i18n="aud_hum_50">Hum de red 50 Hz y armónicos (100 / 150 Hz)</option>
+                <option value="hum_60hz" data-i18n="aud_hum_60">Hum de red 60 Hz y armónicos (120 / 180 Hz)</option>
+                <option value="dc_offset" data-i18n="aud_dc">Offset DC (sesgo +0.22 FS)</option>
               </select>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="file-wav">Or analyze a local WAV file</label>
+              <label class="field-label" for="file-wav" data-i18n="label_file_wav">O analizá un archivo WAV local</label>
               <div class="file-row">
                 <input type="file" id="file-wav" accept=".wav,audio/wav">
-                <button type="button" class="btn" id="btn-clear-wav" hidden>Use preset</button>
+                <button type="button" class="btn" id="btn-clear-wav" hidden data-i18n="btn_use_preset">Usar preset</button>
               </div>
-              <span class="field-hint" id="wav-source-note">Source: synthetic 12 kHz two-tone generator</span>
+              <span class="field-hint" id="wav-source-note">Fuente: generador sintético de doble tono 12 kHz</span>
             </div>
           </div>
         </fieldset>
 
         <div class="plot-stack">
           <div class="block">
-            <h3>Time-Domain Waveform (Normalized Full Scale)</h3>
+            <h3 data-i18n="h3_waveform">Forma de Onda en el Tiempo (Escala Completa Normalizada)</h3>
             <div class="plot-frame">
-              <canvas id="canvas-audio-wave" aria-label="Audio waveform oscilloscope plot"></canvas>
+              <canvas id="canvas-audio-wave" aria-label="Gráfico de osciloscopio de forma de onda de audio" data-i18n-aria="aria_canvas_wave"></canvas>
             </div>
           </div>
 
           <div class="block">
-            <h3>Audio DFT Spectrum (0 – 3000 Hz, Hann Window)</h3>
+            <h3 data-i18n="h3_audio_spec">Espectro DFT de Audio (0 – 3000 Hz, Ventana Hann)</h3>
             <div class="plot-frame">
-              <canvas id="canvas-audio-spec" aria-label="Audio frequency spectrum plot"></canvas>
+              <canvas id="canvas-audio-spec" aria-label="Gráfico de espectro de frecuencia de audio" data-i18n-aria="aria_canvas_spec"></canvas>
             </div>
           </div>
         </div>
 
         <div class="block">
-          <h3>Measured Audio Parameters</h3>
+          <h3 data-i18n="h3_audio_params">Parámetros de Audio Medidos</h3>
           <div class="table-wrap">
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Metric</th>
-                  <th>Value</th>
-                  <th>Units</th>
+                  <th data-i18n="th_metric">Métrica</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Sample Rate</td><td class="mono num" id="val-aud-fs">12000</td><td class="mono">Hz</td></tr>
-                <tr><td>Peak Amplitude</td><td class="mono num" id="val-aud-peak">0.700</td><td class="mono">FS</td></tr>
-                <tr><td>RMS Level</td><td class="mono num" id="val-aud-rms">0.350</td><td class="mono">FS</td></tr>
-                <tr><td>Crest Factor (Peak / RMS)</td><td class="mono num" id="val-aud-crest">2.00</td><td class="mono">ratio</td></tr>
-                <tr><td>Clipped Samples (&ge; 0.985 FS)</td><td class="mono num" id="val-aud-clip">0.0</td><td class="mono">%</td></tr>
-                <tr><td>DC Offset</td><td class="mono num" id="val-aud-dc">+0.000</td><td class="mono">FS</td></tr>
-                <tr><td>Mains Hum Detection (50 / 60 Hz)</td><td class="mono" id="val-aud-hum">None detected</td><td class="mono">—</td></tr>
+                <tr><td data-i18n="metric_fs">Frecuencia de Muestreo</td><td class="mono num" id="val-aud-fs">12000</td><td class="mono">Hz</td></tr>
+                <tr><td data-i18n="metric_peak">Amplitud Pico</td><td class="mono num" id="val-aud-peak">0.700</td><td class="mono">FS</td></tr>
+                <tr><td data-i18n="metric_rms">Nivel RMS</td><td class="mono num" id="val-aud-rms">0.350</td><td class="mono">FS</td></tr>
+                <tr><td data-i18n="metric_crest">Factor de Cresta (Pico / RMS)</td><td class="mono num" id="val-aud-crest">2.00</td><td class="mono" data-i18n="unit_ratio">relación</td></tr>
+                <tr><td data-i18n-html="metric_clip">Muestras Saturadas (&ge; 0.985 FS)</td><td class="mono num" id="val-aud-clip">0.0</td><td class="mono">%</td></tr>
+                <tr><td data-i18n="metric_dc">Offset DC</td><td class="mono num" id="val-aud-dc">+0.000</td><td class="mono">FS</td></tr>
+                <tr><td data-i18n="metric_hum">Detección de Hum de Red (50 / 60 Hz)</td><td class="mono" id="val-aud-hum">Ninguno detectado</td><td class="mono">—</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="result-note" id="audio-findings-msg">Audio levels normal. No clipping, DC offset or 50/60 Hz hum detected.</p>
+          <p class="result-note" id="audio-findings-msg">Niveles de audio normales. No se detectó clipping, offset DC ni hum de 50/60 Hz.</p>
         </div>
       </section>
 
       <!-- 4. RFI A/B Spectrum Lab -->
       <section class="tab-pane" id="pane-rfi">
         <div class="section-head">
-          <h2>4. RFI Differential Spectrum (A/B Test)</h2>
-          <p class="section-lead">
-            Compares baseline capture (suspect device OFF) against active capture (suspect device ON) on the same scale to isolate local noise sources.
+          <h2 data-i18n="h2_rfi">4. Espectro Diferencial RFI (Prueba A/B)</h2>
+          <p class="section-lead" data-i18n="lead_rfi">
+            Compara la captura baseline (dispositivo sospechoso APAGADO) contra la captura activa (ENCENDIDO) en la misma escala para aislar fuentes locales de ruido.
           </p>
         </div>
 
         <fieldset class="panel">
-          <legend>Suspect Device Toggle Comparison</legend>
+          <legend data-i18n="legend_rfi">Comparación Encendido / Apagado del Dispositivo Sospechoso</legend>
           <div class="field-group" style="max-width: 480px;">
-            <label class="field-label" for="select-rfi-preset">A/B capture scenario</label>
+            <label class="field-label" for="select-rfi-preset" data-i18n="label_rfi_preset">Escenario de captura A/B</label>
             <select id="select-rfi-preset">
-              <option value="clean_no_rfi">No interference (Device OFF matches Device ON)</option>
-              <option value="smps_charger">Switch-mode power supply / LED driver (periodic harmonic comb)</option>
-              <option value="plasma_tv">Broadband hash elevation (+14 dB floor rise)</option>
+              <option value="clean_no_rfi" data-i18n="rfi_clean">Sin interferencia (Dispositivo OFF coincide con ON)</option>
+              <option value="smps_charger" data-i18n="rfi_smps">Fuente conmutada / driver LED (peine armónico periódico)</option>
+              <option value="plasma_tv" data-i18n="rfi_plasma">Elevación de ruido de banda ancha (+14 dB en piso)</option>
             </select>
           </div>
 
           <div class="plot-frame">
-            <canvas id="canvas-rfi" aria-label="RFI differential spectrum plot"></canvas>
+            <canvas id="canvas-rfi" aria-label="Gráfico de espectro diferencial RFI" data-i18n-aria="aria_canvas_rfi"></canvas>
           </div>
 
           <div class="table-wrap">
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Metric</th>
-                  <th>Value</th>
-                  <th>Units</th>
+                  <th data-i18n="th_metric">Métrica</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Mean Noise Floor Delta (ON &minus; OFF)</td><td class="mono num" id="val-rfi-rise">+0.0</td><td class="mono">dB</td></tr>
-                <tr><td>Periodic Spectral Comb Detected</td><td class="mono" id="val-rfi-comb">NO</td><td class="mono">—</td></tr>
+                <tr><td data-i18n-html="metric_rfi_rise">Delta Medio del Piso de Ruido (ON &minus; OFF)</td><td class="mono num" id="val-rfi-rise">+0.0</td><td class="mono">dB</td></tr>
+                <tr><td data-i18n="metric_rfi_comb">Peine Espectral Periódico Detectado</td><td class="mono" id="val-rfi-comb">NO</td><td class="mono">—</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="result-note" id="rfi-findings-msg">No significant RFI difference between Device OFF and Device ON.</p>
+          <p class="result-note" id="rfi-findings-msg">Sin diferencia significativa de RFI entre Dispositivo OFF y Dispositivo ON.</p>
         </fieldset>
       </section>
 
       <!-- 5. Digital Timing & PPM -->
       <section class="tab-pane" id="pane-digital">
         <div class="section-head">
-          <h2>5. Digital Timing (WSJT-X DT) &amp; Frequency Calibration (PPM)</h2>
-          <p class="section-lead">
-            A single decode DT can reflect a remote station's clock error; systematic mean offset with low spread across many decodes points to local clock drift.
+          <h2 data-i18n="h2_digital">5. Timing Digital (WSJT-X DT) y Calibración de Frecuencia (PPM)</h2>
+          <p class="section-lead" data-i18n="lead_digital">
+            Un único DT puede reflejar el error del reloj remoto; un desvío medio sistemático con baja dispersión en múltiples decodificaciones apunta a deriva del reloj local.
           </p>
         </div>
 
         <fieldset class="panel">
-          <legend>WSJT-X Decoded Timing Distribution (DT)</legend>
+          <legend data-i18n="legend_dt">Distribución de Timing Decodificado en WSJT-X (DT)</legend>
 
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="select-timing-preset">Reference DT distribution</label>
+              <label class="field-label" for="select-timing-preset" data-i18n="label_dt_preset">Distribución DT de referencia</label>
               <select id="select-timing-preset">
-                <option value="normal">Synchronized NTP clock (|&mu;| &lt; 0.1 s)</option>
-                <option value="drift">Systematic PC clock drift (+1.8 s shift)</option>
-                <option value="jitter">High buffer / audio jitter (high &sigma;)</option>
+                <option value="normal" data-i18n-html="dt_normal">Reloj NTP sincronizado (|&mu;| &lt; 0.1 s)</option>
+                <option value="drift" data-i18n="dt_drift">Deriva sistemática de reloj de PC (desvío +1.8 s)</option>
+                <option value="jitter" data-i18n-html="dt_jitter">Alto jitter de buffer / audio (&sigma; elevado)</option>
               </select>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="input-dt-custom">Or enter custom DT samples (seconds, comma/space separated)</label>
+              <label class="field-label" for="input-dt-custom" data-i18n="label_dt_custom">O ingresá muestras DT propias (segundos, separadas por coma/espacio)</label>
               <div class="input-btn-row">
-                <input type="text" id="input-dt-custom" placeholder="e.g. 0.1, 0.2, 0.0, -0.1, 0.1">
-                <button type="button" class="btn" id="btn-apply-dt">Apply</button>
+                <input type="text" id="input-dt-custom" placeholder="ej. 0.1, 0.2, 0.0, -0.1, 0.1" data-i18n-placeholder="ph_dt_custom">
+                <button type="button" class="btn" id="btn-apply-dt" data-i18n="btn_apply">Aplicar</button>
               </div>
             </div>
           </div>
 
           <div class="plot-frame">
-            <canvas id="canvas-dt" aria-label="WSJT-X DT histogram plot"></canvas>
+            <canvas id="canvas-dt" aria-label="Histograma de DT de WSJT-X" data-i18n-aria="aria_canvas_dt"></canvas>
           </div>
 
           <div class="table-wrap">
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Statistic</th>
-                  <th>Value</th>
-                  <th>Units</th>
+                  <th data-i18n="th_statistic">Estadístico</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Mean DT (&mu;)</td><td class="mono num" id="val-dt-mean">+0.02</td><td class="mono">s</td></tr>
-                <tr><td>Standard Deviation (&sigma;)</td><td class="mono num" id="val-dt-std">0.04</td><td class="mono">s</td></tr>
-                <tr><td>Decodes Count (N)</td><td class="mono num" id="val-dt-count">7</td><td class="mono">samples</td></tr>
-                <tr><td>Timing Assessment</td><td class="mono" id="val-dt-status">NORMAL</td><td class="mono">—</td></tr>
+                <tr><td data-i18n-html="metric_dt_mean">DT Medio (&mu;)</td><td class="mono num" id="val-dt-mean">+0.02</td><td class="mono">s</td></tr>
+                <tr><td data-i18n-html="metric_dt_std">Desviación Estándar (&sigma;)</td><td class="mono num" id="val-dt-std">0.04</td><td class="mono">s</td></tr>
+                <tr><td data-i18n="metric_dt_count">Cantidad de Decodificaciones (N)</td><td class="mono num" id="val-dt-count">7</td><td class="mono" data-i18n="unit_samples">muestras</td></tr>
+                <tr><td data-i18n="metric_dt_status">Evaluación de Timing</td><td class="mono" id="val-dt-status">NORMAL</td><td class="mono">—</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="result-note" id="dt-findings-msg">DT distribution within normal bounds for FT8/FT4.</p>
+          <p class="result-note" id="dt-findings-msg">Distribución DT dentro de límites normales para FT8/FT4.</p>
         </fieldset>
 
         <fieldset class="panel">
-          <legend>Reference Oscillator Error (PPM)</legend>
+          <legend data-i18n="legend_ppm">Error de Oscilador de Referencia (PPM)</legend>
 
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="input-ppm-meas">Measured Frequency f<sub>m</sub> (Hz)</label>
+              <label class="field-label" for="input-ppm-meas" data-i18n-html="label_ppm_meas">Frecuencia Medida f<sub>m</sub> (Hz)</label>
               <input type="number" id="input-ppm-meas" value="10000030" step="0.1">
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="input-ppm-ref">Reference Frequency f<sub>r</sub> (Hz — WWV / CHU / GPSDO)</label>
+              <label class="field-label" for="input-ppm-ref" data-i18n-html="label_ppm_ref">Frecuencia de Referencia f<sub>r</sub> (Hz — WWV / CHU / GPSDO)</label>
               <input type="number" id="input-ppm-ref" value="10000000" step="0.1">
             </div>
           </div>
@@ -498,21 +506,21 @@
             <table class="data-table metrics-table">
               <thead>
                 <tr>
-                  <th>Quantity</th>
-                  <th>Value</th>
-                  <th>Units</th>
+                  <th data-i18n="th_quantity">Magnitud</th>
+                  <th data-i18n="th_value">Valor</th>
+                  <th data-i18n="th_units">Unidades</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Frequency Offset (&Delta;f = f<sub>m</sub> &minus; f<sub>r</sub>)</td><td class="mono num" id="val-ppm-delta">+30.0</td><td class="mono">Hz</td></tr>
-                <tr><td>Relative Error (&Delta;f<sub>ppm</sub>)</td><td class="mono num" id="val-ppm-err">+3.00</td><td class="mono">ppm</td></tr>
+                <tr><td data-i18n-html="metric_ppm_delta">Desvío de Frecuencia (&Delta;f = f<sub>m</sub> &minus; f<sub>r</sub>)</td><td class="mono num" id="val-ppm-delta">+30.0</td><td class="mono">Hz</td></tr>
+                <tr><td data-i18n-html="metric_ppm_err">Error Relativo (&Delta;f<sub>ppm</sub>)</td><td class="mono num" id="val-ppm-err">+3.00</td><td class="mono">ppm</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p class="formula-note">
-            Formula: <span class="mono">&Delta;f<sub>ppm</sub> = 10<sup>6</sup> &times; (f<sub>m</sub> &minus; f<sub>r</sub>) / f<sub>r</sub></span>.
-            Scale errors proportional to carrier frequency across bands suggest master-oscillator calibration drift rather than a fixed BFO offset.
+          <p class="formula-note" data-i18n-html="formula_ppm">
+            Fórmula: <span class="mono">&Delta;f<sub>ppm</sub> = 10<sup>6</sup> &times; (f<sub>m</sub> &minus; f<sub>r</sub>) / f<sub>r</sub></span>.
+            Errores proporcionales a la frecuencia portadora entre bandas sugieren deriva del oscilador maestro más que un offset fijo de BFO.
           </p>
         </fieldset>
       </section>
@@ -520,30 +528,30 @@
       <!-- 6. Station Snapshot Diff -->
       <section class="tab-pane" id="pane-diff">
         <div class="section-head">
-          <h2>6. Station Snapshot Diff ("What changed since Last Known Good?")</h2>
-          <p class="section-lead">
-            Compares the current station configuration against the last verified working snapshot. A parameter change is observed evidence, not automatic proof of causality.
+          <h2 data-i18n="h2_diff">6. Diff de Snapshot de Estación ("¿Qué cambió desde el Last Known Good?")</h2>
+          <p class="section-lead" data-i18n="lead_diff">
+            Compara la configuración actual de la estación contra el último snapshot verificado funcionando. Un cambio de parámetro es evidencia observada, no prueba automática de causalidad.
           </p>
         </div>
 
         <fieldset class="panel">
-          <legend>Snapshot Comparison</legend>
+          <legend data-i18n="legend_diff">Comparación de Snapshots</legend>
 
           <div class="form-row-2">
             <div class="field-group">
-              <label class="field-label" for="select-diff-scenario">Comparison scenario</label>
+              <label class="field-label" for="select-diff-scenario" data-i18n="label_diff_scenario">Escenario de comparación</label>
               <select id="select-diff-scenario">
-                <option value="no_change">No changes (identical to Last Known Good)</option>
-                <option value="audio_routing_swap">OS changed TX audio device to Realtek Microphone Array</option>
-                <option value="samplerate_mismatch">Audio sample rate changed (48000 Hz -&gt; 44100 Hz)</option>
-                <option value="antenna_switch_wrong">Antenna port switched to Dummy Load</option>
-                <option value="clock_lost">System NTP clock sync disabled</option>
+                <option value="no_change" data-i18n="diff_none">Sin cambios (idéntico al Last Known Good)</option>
+                <option value="audio_routing_swap" data-i18n="diff_audio_swap">El SO cambió el audio TX a Realtek Microphone Array</option>
+                <option value="samplerate_mismatch" data-i18n="diff_samplerate">Cambió la frecuencia de muestreo (48000 Hz -&gt; 44100 Hz)</option>
+                <option value="antenna_switch_wrong" data-i18n="diff_antenna">Puerto de antena conmutado a Carga Fantasma</option>
+                <option value="clock_lost" data-i18n="diff_clock">Sincronización NTP del sistema deshabilitada</option>
               </select>
             </div>
             <div class="field-group checkbox-align">
               <label class="checkbox-label">
                 <input type="checkbox" id="chk-show-unchanged" checked>
-                Show unchanged parameters in table
+                <span data-i18n="chk_show_unchanged">Mostrar parámetros sin cambios en la tabla</span>
               </label>
             </div>
           </div>
@@ -552,10 +560,10 @@
             <table class="data-table diff-table">
               <thead>
                 <tr>
-                  <th>Parameter</th>
-                  <th>Last Known Good</th>
-                  <th>Current Station</th>
-                  <th>Status &amp; Note</th>
+                  <th data-i18n="th_parameter">Parámetro</th>
+                  <th data-i18n="th_lkg">Last Known Good</th>
+                  <th data-i18n="th_current">Estación Actual</th>
+                  <th data-i18n="th_status_note">Estado y Nota</th>
                 </tr>
               </thead>
               <tbody id="diff-table-body">
@@ -569,19 +577,19 @@
       <!-- 7. Report & Export -->
       <section class="tab-pane" id="pane-report">
         <div class="section-head">
-          <h2>7. Diagnostic Report Export</h2>
-          <p class="section-lead">
-            Deterministic session report generated locally from the active measurements. No data leaves your browser.
+          <h2 data-i18n="h2_report">7. Exportación de Reporte Diagnóstico</h2>
+          <p class="section-lead" data-i18n="lead_report">
+            Reporte determinístico de sesión generado localmente a partir de las mediciones activas. Ningún dato sale de tu navegador.
           </p>
         </div>
 
         <div class="btn-row" style="margin-bottom: 0.75rem;">
-          <button type="button" class="btn btn-primary" id="btn-copy-report">Copy Markdown</button>
-          <button type="button" class="btn" id="btn-export-md">Download .md</button>
-          <button type="button" class="btn" id="btn-export-json">Download .json</button>
+          <button type="button" class="btn btn-primary" id="btn-copy-report" data-i18n="btn_copy_md">Copiar Markdown</button>
+          <button type="button" class="btn" id="btn-export-md" data-i18n="btn_download_md">Descargar .md</button>
+          <button type="button" class="btn" id="btn-export-json" data-i18n="btn_download_json">Descargar .json</button>
         </div>
 
-        <textarea id="report-text-area" class="report-area mono" rows="22" readonly aria-label="Generated Markdown diagnostic report"></textarea>
+        <textarea id="report-text-area" class="report-area mono" rows="22" readonly aria-label="Reporte diagnóstico Markdown generado" data-i18n-aria="aria_report_area"></textarea>
       </section>
 
     </main>
@@ -589,13 +597,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>
-        <strong>ham-radio-doctor</strong> — Original project files dedicated to the public domain under
+      <p data-i18n-html="footer_license">
+        <strong>ham-radio-doctor</strong> — Los archivos originales del proyecto se dedican al dominio público bajo
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>
-        (<a href="LICENSE">LICENSE</a>). External Python/system packages installed separately retain their own licenses.
+        (<a href="LICENSE">LICENSE</a>). Los paquetes externos de Python/sistema instalados por separado conservan sus propias licencias.
       </p>
-      <p class="footer-safety">
-        Read-only diagnostic tool — never keys PTT automatically. RF transmitters, amplifiers, and power supplies carry hazardous voltages and RF currents; do not open energized equipment.
+      <p class="footer-safety" data-i18n="footer_safety">
+        Herramienta de diagnóstico de sólo lectura — nunca activa PTT automáticamente. Los transmisores RF, amplificadores y fuentes de alimentación manejan tensiones y corrientes RF peligrosas; no abrir equipos energizados.
       </p>
     </div>
   </footer>

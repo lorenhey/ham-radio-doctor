@@ -1,3 +1,5 @@
+"""API pública de ham-radio-doctor. / Public API for ham-radio-doctor."""
+
 from ham_radio_doctor.core.session import DiagnosticSession, Evidence, Hypothesis, Finding
 from ham_radio_doctor.core.station import StationSnapshot, Rig, Computer, AudioInterface
 from ham_radio_doctor.diagnostics.audio import analyze_audio_file

@@ -1,12 +1,9 @@
 [project]
 name = "ham-radio-doctor"
-version = "0.1.0"
-description = "Amateur radio station diagnostic tools (RF/SWR, Touchstone S1P, WAV audio, RFI A/B, WSJT-X timing, ADIF, Hamlib)."
+version = "0.5.0"
+description = "Herramientas de diagnóstico para estaciones de radioaficionado (RF/SWR, Touchstone S1P, audio WAV, RFI A/B, timing WSJT-X, ADIF, Hamlib). / Amateur radio station diagnostic tools (RF/SWR, Touchstone S1P, WAV audio, RFI A/B, WSJT-X timing, ADIF, Hamlib)."
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [
-    { name = "Loren", email = "lorenzo.perez@ing.unlp.edu.ar" }
-]
 classifiers = [
     "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
     "Programming Language :: Python :: 3",

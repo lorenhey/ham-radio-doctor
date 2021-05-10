@@ -1,7 +1,7 @@
 /**
  * ham-doctor-engine.js - Ham Radio Doctor Core Diagnostic Engine
  * Pure JavaScript, offline-capable, zero external dependencies.
- * Public Domain (CC0 1.0 Universal) — Loren (@lorenhey)
+ * Public Domain (CC0 1.0 Universal)
  */
 
 (function (root, factory) {
